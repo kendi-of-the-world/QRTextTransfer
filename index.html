@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>QR Text Transfer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+
+        <header class="header">
+            <h1>QR Text Transfer</h1>
+            <p>端末間でテキストをかんたん転送</p>
+        </header>
+
+        <!-- QRコード生成 -->
+        <section class="panel">
+            <h2>テキストをQRコードに変換</h2>
+
+            <textarea
+                id="textInput"
+                placeholder="ここに文章を入力、または貼り付けてください..."
+            ></textarea>
+
+            <div class="settings">
+                <label for="clearTime">QRコードの自動消去</label>
+                <select id="clearTime">
+                    <option value="60">1分</option>
+                    <option value="180" selected>3分</option>
+                    <option value="300">5分</option>
+                </select>
+            </div>
+
+            <button id="generateButton">QRコードを生成</button>
+
+            <div id="qrArea" class="qr-area">
+                <p class="placeholder">ここにQRコードが表示されます</p>
+            </div>
+
+            <!-- 複数QRコードの切り替え -->
+            <div id="qrNavigation" class="qr-navigation" hidden>
+                <p id="qrCounter" class="qr-counter"></p>
+
+                <div class="navigation-buttons">
+                    <button id="previousQRButton" class="secondary-button">
+                        前へ
+                    </button>
+
+                    <button id="nextQRButton" class="secondary-button">
+                        次へ
+                    </button>
+                </div>
+
+                <p class="description">
+                    受信側でQRコードを順番に読み取ってください。
+                </p>
+            </div>
+
+            <p id="timer" class="timer"></p>
+
+            <button id="clearButton" class="clear-button">
+                消去
+            </button>
+
+            <p id="status" class="status"></p>
+        </section>
+
+        <!-- QRコード読み取り -->
+        <section class="panel scan-panel">
+            <h2>QRコードを読み取る</h2>
+
+            <p class="description">
+                カメラを起動して、相手の端末に表示されたQRコードを読み取ります。
+            </p>
+
+            <button id="startScanButton">
+                カメラを起動
+            </button>
+
+            <div id="scannerArea" class="scanner-area">
+                <p class="placeholder">
+                    カメラを起動すると、ここに映像が表示されます
+                </p>
+            </div>
+
+            <button id="stopScanButton" class="clear-button" disabled>
+                カメラを停止
+            </button>
+
+            <p id="scanStatus" class="status"></p>
+
+            <!-- 読み取り進捗 -->
+            <div id="receiveProgressArea" class="receive-progress" hidden>
+                <p id="receiveProgress"></p>
+                <div class="progress-track">
+                    <div id="receiveProgressBar" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <h3>読み取ったテキスト</h3>
+
+            <textarea
+                id="receivedText"
+                class="received-text"
+                placeholder="読み取った文章がここに表示されます..."
+                readonly
+            ></textarea>
+
+            <button id="copyButton" disabled>
+                テキストをコピー
+            </button>
+
+            <button id="resetReceiveButton" class="clear-button">
+                読み取り内容を消去
+            </button>
+        </section>
+
+        <footer>
+            <p>QR Text Transfer</p>
+            <p>データは端末内で処理します</p>
+        </footer>
+
+    </main>
+
+    <script src="vendor/qrcode.min.js"></script>
+    <script src="vendor/jsQR.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
